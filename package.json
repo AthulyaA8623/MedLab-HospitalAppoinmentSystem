@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@expo/vector-icons": "^15.1.1",
+    "bcrypt": "^6.0.0",
+    "expo": "~56.0.12",
+    "expo-font": "~56.0.7",
+    "expo-secure-store": "~56.0.4",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^9.0.1",
+    "pg": "^8.22.0",
+    "react": "19.2.3",
+    "react-native": "0.85.3"
+  },
+  "name": "HospitalAppoinmentSystem",
+  "version": "1.0.0",
+  "scripts": {},
+  "devDependencies": {
+    "@react-native-community/cli": "^20.2.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "android": {
+    "package": "com.anonymous.hospitalappoinmentsystem"
+  },
+  "plugins": [
+    "expo-font",
+    "expo-secure-store"
+  ],
+  "extra": {
+    "eas": {
+      "projectId": "e4ed4914-c245-4e73-ad86-4384cb139673"
+    }
+  }
+}
