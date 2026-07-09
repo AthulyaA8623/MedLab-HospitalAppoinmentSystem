@@ -53,8 +53,12 @@ Write-Info "Stopped any running ngrok processes."
 
 $logFile = Join-Path $scriptRoot "cf_tunnel.log"
 if (Test-Path $logFile) {
-    Remove-Item $logFile -Force
-    Write-Info "Removed old tunnel log."
+    try {
+        Remove-Item $logFile -Force -ErrorAction Stop
+        Write-Info "Removed old tunnel log."
+    } catch {
+        Write-Warn "Could not delete cf_tunnel.log (may be in use). Continuing."
+    }
 }
 
 # ============================================================
@@ -195,10 +199,10 @@ Write-Good "All configuration files updated."
 # ============================================================
 Write-Step "Step 5: Starting Backend Service"
 
-$backendCmd = "`$host.UI.RawUI.WindowTitle = 'Backend Service'; Set-Location '$backendDir'; npm start"
-Start-Process powershell.exe -ArgumentList "-NoExit -Command `"$backendCmd`"" -WindowStyle Normal
+$backendCmd = "/k cd `"$backendDir`" && npm start"
+Start-Process cmd.exe -ArgumentList $backendCmd -WindowStyle Normal
 
-Write-Good "Backend Service window launched."
+Write-Good "Backend Service window launched. 👉 Look at the *Backend Service* window for API logs."
 
 # ============================================================
 # STEP 6 - Wait for Backend Health Check (up to 60 seconds)
