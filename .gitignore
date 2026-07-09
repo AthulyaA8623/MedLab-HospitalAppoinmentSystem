@@ -17,4 +17,5 @@ yarn-error.log*
 # Environment variables
 .env
 .env.test
-.env.production
+.env.production
+hospital-release.keystore
